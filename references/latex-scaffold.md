@@ -31,21 +31,37 @@ invocation.
 ## Folder layout
 
 ```
-<project>-specimen/
-  paper/
-    main.tex
-    sections/
-      01-intro.tex
-      02-related-work.tex
-      ...
-    refs.bib
-    figures/        # only if you have raster/vector assets beyond inline tikz
-  README.md          # build instructions + Overleaf/arXiv handoff notes
-  .git/               # init locally; do not push to a remote without being asked
+<target-project>/
+  .git/                      # the target project's own repo — untouched
+  .specimen/                  # this skill's output, hidden like .git/ or .recurspec/
+    paper/
+      main.tex
+      sections/
+        01-intro.tex
+        02-related-work.tex
+        ...
+      refs.bib
+      figures/        # only if you have raster/vector assets beyond inline tikz
+    README.md          # build instructions + Overleaf/arXiv handoff notes
+    .git/               # init locally inside .specimen/ itself; do not push to a
+                        # remote without being asked. This nested repo is safe:
+                        # the outer project's git never sees it once excluded below.
 ```
 
-Keep this folder as a **sibling** of the target project, not inside it — see
-`SKILL.md`'s scaffold step for why.
+`.specimen/` lives **inside** the target project's root, not as a sibling folder next
+to it — see `SKILL.md`'s scaffold step. Immediately after creating it, exclude it from
+the target project's own git so it never shows up as untracked noise or gets swept
+into that project's commits:
+
+```bash
+echo ".specimen/" >> .git/info/exclude
+```
+
+Use `.git/info/exclude`, **not** the project's tracked `.gitignore` — this keeps the
+exclusion local to this machine/session and never touches a file the project's actual
+maintainers didn't ask changed. If the user later decides they *want* `.specimen/`
+tracked and shared (e.g. to publish the paper source alongside the code), that is
+their call to make explicitly, not this skill's default.
 
 ## Self-contained preamble (no third-party `arxiv.sty`)
 

@@ -35,10 +35,15 @@ not an advertisement *for* something.
 2. **Literature scan.** Search arXiv and the web for closely related and comparable
    work so the Related Work / Comparison section is grounded and doesn't miss an
    obvious prior instance of the same idea. See `references/literature-scan.md`.
-3. **Scaffold.** Create a paper folder as a **sibling** of the target project —
-   `<project-name>-specimen/` next to it, never inside it — so paper-writing work
-   never pollutes the target project's own process docs (roadmap, changelog, etc.).
-   See `references/latex-scaffold.md` for the LaTeX preamble, folder layout, and the
+3. **Scaffold.** Create a hidden `.specimen/` folder **inside** the target project's
+   root — alongside `.git/`, and alongside any tool-specific state directory the
+   project already has (e.g. `.recurspec/`) — not a separate sibling folder next to
+   the project. Add `.specimen/` to the project's *local, untracked* git exclude
+   (`.git/info/exclude`), never its tracked `.gitignore`, so paper-writing work never
+   shows up as noise in the target project's own diffs or gets silently swept into
+   its commits — but stays physically co-located, travels with the project if the
+   whole directory is copied/archived, and is trivially discoverable by name. See
+   `references/latex-scaffold.md` for the LaTeX preamble, folder layout, and the
    free/local Tectonic toolchain this skill uses instead of a paid LaTeX install.
 4. **Draft.** Follow the section arc in `references/section-template.md`. The
    Evaluation Status section is load-bearing — write it last, after everything else,
@@ -56,9 +61,10 @@ not an advertisement *for* something.
 This skill has no connection to any single target project by name or design — it is
 named for what it produces (a specimen: an evidentiary sample), not for whatever it
 is currently pointed at. Its first applied run was against the `recurspec` project,
-producing `recurspec-specimen/`; that output is one instance of this pipeline, not
-the pipeline itself. When invoked against a new project `foo`, the natural output
-folder is `foo-specimen/`, matching that same pattern.
+producing `recurspec/.specimen/`; that output is one instance of this pipeline, not
+the pipeline itself. When invoked against a new project `foo`, the output always
+lands at `foo/.specimen/`, matching that same pattern regardless of what the target
+project is.
 
 ## What this skill is not
 
