@@ -18,6 +18,26 @@ point at** — a file, a test run, a dated log entry, a named absence. "No data 
 yet" is a valid, complete, citable finding. A fabricated number is not recoverable by
 hedging language ("approximately", "in our testing") if no testing happened.
 
+## Step 0: try to produce one piece of first-party evidence yourself
+
+Before relying only on the project's own documentation, try to actually exercise it —
+run its README's own usage example, run its test suite, build it — bounded to a
+reasonable time budget, especially if the project is a live/uncommitted work in
+progress. Two outcomes and both are valuable:
+
+- **It works.** You now have a real, captured transcript for the Usage/Worked-Example
+  section instead of a hand-traced walkthrough — strictly better evidence, use it.
+- **It fails.** That failure is itself a dated, verifiable, first-party finding —
+  report it plainly in Evaluation Status (what command, what error, which file/line,
+  which open-work ticket it maps to if any) rather than quietly falling back to an
+  "intended behavior" description and hoping the reader doesn't notice the gap. A
+  build failure you produced and can point at is worth more than a claim of success
+  you can't. If you fall back to a hand-traced walkthrough because the real attempt
+  failed, label it explicitly as a walkthrough, not a transcript, everywhere it
+  appears (the paper text, the figure/quote caption, and the handoff README) — a
+  reader skimming any one of those three should not come away thinking it was real
+  output.
+
 ## Step 1: find out what evidence actually exists
 
 Before drafting anything, look for, in order of how much they're worth trusting:

@@ -37,6 +37,20 @@ Never cite a paper from memory alone without verifying the arXiv ID and title ag
 a live API response — model recall of exact IDs/titles is unreliable enough to be
 worth the extra round-trip.
 
+## Many real, important papers are not on arXiv at all
+
+Systems/PL venues (PLDI, OSDI, ASPLOS, POPL, ...) frequently have no arXiv preprint —
+`arxiv_lookup.py`/the API will legitimately return "No results" for a paper that
+exists and is exactly the one you want (hit this for Halide/PLDI'13, Herbie/PLDI'15,
+TVM/OSDI'18, and FPBench/NSV'16 in one run — 4 of 7 target citations had no arXiv
+entry). Zero arXiv hits is not evidence the paper doesn't exist or that your title
+guess is wrong; fall back to a general web search for `"<exact title>" DOI` or
+`"<exact title>" ACM/USENIX/Springer`, which reliably surfaces the venue, DOI (or a
+proceedings URL/page range when no DOI exists, e.g. some USENIX proceedings), and
+full author list from the publisher's own page or a citation aggregator. Use a plain
+`@inproceedings`/`@techreport` BibTeX entry with that DOI instead of forcing an
+`@article{...archivePrefix={arXiv}...}` entry that doesn't apply.
+
 ## Windows path gotcha (hit this once already)
 
 If running in a Windows environment where Bash is Git Bash/MSYS but a plain
