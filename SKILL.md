@@ -36,9 +36,9 @@ not an advertisement *for* something.
    work so the Related Work / Comparison section is grounded and doesn't miss an
    obvious prior instance of the same idea. See `references/literature-scan.md`.
 3. **Scaffold.** Create a hidden `.specimen/` folder **inside** the target project's
-   root — alongside `.git/`, and alongside any tool-specific state directory the
-   project already has (e.g. `.recurspec/`) — not a separate sibling folder next to
-   the project. Add `.specimen/` to the project's *local, untracked* git exclude
+   root — alongside `.git/`, and alongside whatever other tool-specific state
+   directories the project already has — not a separate sibling folder next to the
+   project. Add `.specimen/` to the project's *local, untracked* git exclude
    (`.git/info/exclude`), never its tracked `.gitignore`, so paper-writing work never
    shows up as noise in the target project's own diffs or gets silently swept into
    its commits — but stays physically co-located, travels with the project if the
@@ -60,11 +60,9 @@ not an advertisement *for* something.
 
 This skill has no connection to any single target project by name or design — it is
 named for what it produces (a specimen: an evidentiary sample), not for whatever it
-is currently pointed at. Its first applied run was against the `recurspec` project,
-producing `recurspec/.specimen/`; that output is one instance of this pipeline, not
-the pipeline itself. When invoked against a new project `foo`, the output always
-lands at `foo/.specimen/`, matching that same pattern regardless of what the target
-project is.
+is currently pointed at. Every run's output lands at `<project directory>/.specimen/`,
+inside whatever project it was invoked against, with no other naming coupling between
+the skill and its target.
 
 ## What this skill is not
 

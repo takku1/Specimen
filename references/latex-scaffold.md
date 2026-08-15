@@ -33,7 +33,7 @@ invocation.
 ```
 <target-project>/
   .git/                      # the target project's own repo — untouched
-  .specimen/                  # this skill's output, hidden like .git/ or .recurspec/
+  .specimen/                  # this skill's output, hidden like any other dotfolder
     paper/
       main.tex
       sections/
