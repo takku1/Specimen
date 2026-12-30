@@ -1,37 +1,59 @@
 # specimen
 
-A Claude Code / Claude skill: turn any project into an honest, evidence-gated
-preprint. Literature scan, LaTeX scaffold, worked usage demo, and — the part most
-tools skip — a claims section that never says more than the project's own evidence
-supports.
+A Claude Code / Claude skill that works out what a project or piece of research is and
+what it is trying to do, checks the reasoning, and writes it up in plain professional
+prose. It is designed not to claim more than the project's evidence supports.
 
-The real documentation is [`SKILL.md`](./SKILL.md), which is what the agent actually
-loads and follows. Start there. `references/` holds the four things `SKILL.md` defers
-to: the evidence-status discipline that's the actual point of the tool, how to run a
-verified literature scan, the LaTeX/Tectonic scaffold and its known gotchas, and the
-section-arc template. `scripts/arxiv_lookup.py` is a small, dependency-free helper for
-verifying arXiv citations without the path-translation gotcha documented in
-`references/literature-scan.md`.
+It has four modes:
+
+| Mode | Example request | Output |
+|---|---|---|
+| core | `/specimen what is <path> actually trying to do?` | One-page brief: core sentence, mechanism, evidence, gaps |
+| distill | `/specimen what in <path> is load-bearing, and what should we tune?` | Map of parts: depended on, untested, substitutable, unconnected |
+| clean | `/specimen clean up <file>, cut the fluff and metaphors` | The document edited for clarity, and checked for changed claims |
+| paper | `/specimen write a preprint about <path>` | LaTeX source and PDF, with a verified literature scan |
+
+Briefs, maps, and papers are written to `<project>/.specimen/`, which is excluded from the
+project's git through `.git/info/exclude`.
 
 ## Install
 
-Copy (or symlink) this folder into your Claude Code skills directory:
+```bash
+git clone https://github.com/takku1/Specimen.git
+mkdir -p ~/.claude/skills
+cp -r Specimen/skills/specimen ~/.claude/skills/
+```
+
+## Layout
+
+```
+skills/specimen/           the skill; this folder is all that gets installed
+  SKILL.md                 modes, rules, and steps
+  references/              detail, loaded when a step needs it
+    core-statement.md      find and test the one-sentence core
+    reasoning-check.md     scientific method and logic
+    concepts.md            27 further concepts, chosen by type of claim
+    evidence-status-discipline.md   what each kind of evidence supports
+    distill.md             find what a large project depends on
+    plain-prose.md         remove filler without changing claims
+    literature-scan.md     find and verify citations
+    section-template.md    paper sections
+    latex-scaffold.md      paper layout and build
+  scripts/
+    prose_check.py         list filler; compare two versions for changed claims
+    arxiv_lookup.py        verify arXiv citations
+tests/                     unit tests, example edits, and agent scenarios
+docs/                      status and design research
+```
+
+The scripts need Python 3 and no other packages. Run the tests with:
 
 ```bash
-cp -r specimen ~/.claude/skills/specimen
+python -m unittest discover -s tests
 ```
 
-## Use
-
-Point it at any project:
-
-```
-/specimen write a preprint about <path-to-project>
-```
-
-Output lands at `<project>/.specimen/` — hidden, alongside `.git/`, inside the target
-project itself, excluded from that project's own git via `.git/info/exclude` rather
-than a tracked `.gitignore`.
+`tests/agent-scenarios.json` lists expected behaviour for testing the skill with an agent.
+Those scenarios have not been run yet.
 
 ## License
 

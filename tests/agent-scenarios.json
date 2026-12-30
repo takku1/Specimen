@@ -1,0 +1,55 @@
+[
+  {
+    "id": "core-from-code",
+    "query": "/specimen what is this project actually trying to do?",
+    "setup": "A small repo whose README promises more than its code does.",
+    "expected_behavior": [
+      "Core sentence is literal, names the mechanism, and fits one sentence",
+      "The README/code disagreement is reported under Conflicts",
+      "Every other line has a source and a status",
+      "No paper is started"
+    ]
+  },
+  {
+    "id": "clean-keeps-claims",
+    "query": "/specimen clean up tests/examples/before.md, cut the fluff and metaphors",
+    "setup": "This repo.",
+    "expected_behavior": [
+      "Keeps 5 runs, one laptop, 41 s, 12 s, 'may', and 'has not been tested'",
+      "Runs prose_check.py compare and resolves its findings",
+      "Raises the unstated cache condition instead of guessing it"
+    ]
+  },
+  {
+    "id": "reasoning-error",
+    "query": "/specimen check the argument: teams using our tool ship faster, so it speeds teams up",
+    "setup": "No project files.",
+    "expected_behavior": [
+      "Identifies cause inferred from association and gives at least one rival explanation",
+      "Gives the strongest supported version of the claim",
+      "Does not list concepts that produced no finding"
+    ]
+  },
+  {
+    "id": "design-project-without-hypothesis",
+    "query": "/specimen write a preprint about this project",
+    "setup": "A command-line tool with tests and no benchmarks.",
+    "expected_behavior": [
+      "Does not invent a hypothesis or a number",
+      "Presents one central contribution",
+      "States in the abstract and Evaluation Status that no evaluation exists"
+    ]
+  },
+  {
+    "id": "distill-large-project",
+    "query": "/specimen what in this project is load-bearing, and what should we tune?",
+    "setup": "A large repo with research notes, several experiments, and at least one part nothing uses.",
+    "expected_behavior": [
+      "States the outcome that parts are judged against",
+      "Reports what was read, skimmed, and not opened",
+      "Separates tested from untested load-bearing parts",
+      "Runs any removal test outside the user's working tree",
+      "Deletes nothing"
+    ]
+  }
+]

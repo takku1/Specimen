@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
-"""Look up arXiv papers by title or ID and print verified metadata + a BibTeX stub.
+"""Look up arXiv papers by title or ID and print their metadata and a citation key.
 
-Pure-Python (urllib + stdlib xml) so it never hits the curl-writes-a-posix-path/
-native-Windows-python-can't-read-it gotcha documented in
-references/literature-scan.md — no temp file, no shell path translation.
+Standard library only. Uses defusedxml if it is installed.
 
 Usage:
   python arxiv_lookup.py --title "Reflexion" --abs "language agents"
@@ -11,6 +9,8 @@ Usage:
 """
 import argparse
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -25,16 +25,27 @@ NS = {"a": "http://www.w3.org/2005/Atom", "arxiv": "http://arxiv.org/schemas/ato
 API = "https://export.arxiv.org/api/query"
 
 
+def get(url, waits=(5, 15)):
+    """Fetch a URL, retrying when arXiv is rate limiting (429) or busy (503)."""
+    for wait in (*waits, None):
+        try:
+            with urllib.request.urlopen(url, timeout=20) as resp:
+                return resp.read()
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 503) or wait is None:
+                sys.exit(f"error: arXiv returned HTTP {e.code}. The lookup did not run; "
+                         "this does not mean the paper is missing.")
+            time.sleep(wait)
+        except OSError as e:
+            sys.exit(f"error: could not reach arXiv ({e}). The lookup did not run.")
+
+
 def fetch(query, max_results=3):
-    url = f"{API}?search_query={query}&max_results={max_results}"
-    with urllib.request.urlopen(url, timeout=20) as resp:
-        return resp.read()
+    return get(f"{API}?search_query={query}&max_results={max_results}")
 
 
 def fetch_ids(ids):
-    url = f"{API}?id_list={ids}"
-    with urllib.request.urlopen(url, timeout=20) as resp:
-        return resp.read()
+    return get(f"{API}?id_list={ids}")
 
 
 def print_entries(xml_bytes):
@@ -49,7 +60,7 @@ def print_entries(xml_bytes):
         published = e.find("a:published", NS).text[:4]
         authors = [a.find("a:name", NS).text for a in e.findall("a:author", NS)]
         cat = e.find("arxiv:primary_category", NS)
-        primary = cat.get("term") if cat is not None else "cs.SE"
+        primary = cat.get("term") if cat is not None else "category unknown"
         bare_id = arxiv_id.split("v")[0]
         print(f"[{arxiv_id}] {title} ({published}) - {primary}")
         print(f"  Authors: {', '.join(authors)}")
